@@ -190,9 +190,9 @@ dl{margin:0}
 
       <div class="gauge" id="emptyGauge" hidden>
         <div class="top"><label class="glabel" for="disc">Remise empty leg</label><output id="discO">50 %</output></div>
-        <input type="range" id="disc" min="20" max="80" step="5" value="50">
-        <div class="sub"><span>20 %</span><span>80 %</span></div>
-        <p class="hint">Vol à vide d'un avion qui rentre à sa base : un aller simple, sur un itinéraire et une date imposés. Les redevances, le catering et la commission restent à payer.</p>
+        <input type="range" id="disc" min="20" max="75" step="5" value="30">
+        <div class="sub"><span>20 %</span><span>75 %</span></div>
+        <p class="hint" id="discHint">Vol à vide d'un avion qui rentre à sa base : un aller simple, sur un itinéraire et une date imposés.</p>
       </div>
       <div class="gauge">
         <div class="top"><label class="glabel" for="pax">Passagers</label><output id="paxO">4</output></div>
@@ -257,7 +257,7 @@ dl{margin:0}
 <section class="panel" id="p-glossaire" role="tabpanel" aria-labelledby="t-glossaire" hidden>
   <dl class="gl" id="gl"></dl>
 </section>
-<p class="disc" style="text-align:center;margin-top:20px">Version 5 · estimations pédagogiques</p>
+<p class="disc" style="text-align:center;margin-top:20px">Version 6 · estimations pédagogiques</p>
 </div>
 
 <script>
@@ -265,28 +265,28 @@ dl{margin:0}
 const AIRPORTS=[
  {c:'Paris',n:'Paris (LBG)',code:'LBG',lat:48.969,lon:2.441,fee:1800,eu:1},
  {c:'Nantes',n:'Nantes (NTE)',code:'NTE',lat:47.153,lon:-1.611,fee:900,eu:1},
- {c:'Nice',n:'Nice (NCE)',code:'NCE',lat:43.665,lon:7.215,fee:1900,eu:1},
+ {c:'Nice',n:'Nice (NCE)',code:'NCE',lat:43.665,lon:7.215,fee:1700,eu:1},
  {c:'Cannes',n:'Cannes-Mandelieu (CEQ)',code:'CEQ',lat:43.542,lon:6.953,fee:1100,eu:1,maxFF:.85},
  {c:'Lyon',n:'Lyon-Bron (LYN)',code:'LYN',lat:45.727,lon:4.944,fee:1100,eu:1},
  {c:'Marseille',n:'Marseille (MRS)',code:'MRS',lat:43.436,lon:5.215,fee:1300,eu:1},
  {c:'Bordeaux',n:'Bordeaux (BOD)',code:'BOD',lat:44.828,lon:-0.716,fee:1000,eu:1},
  {c:'Toulouse',n:'Toulouse (TLS)',code:'TLS',lat:43.629,lon:1.364,fee:1000,eu:1},
- {c:'Genève',n:'Genève (GVA)',code:'GVA',lat:46.238,lon:6.109,fee:2200,eu:0},
- {c:'Zürich',n:'Zürich (ZRH)',code:'ZRH',lat:47.458,lon:8.548,fee:2300,eu:0},
- {c:'Londres Farnborough',n:'Londres Farnborough (FAB)',code:'FAB',lat:51.275,lon:-0.776,fee:2200,eu:0},
+ {c:'Genève',n:'Genève (GVA)',code:'GVA',lat:46.238,lon:6.109,fee:1600,eu:0},
+ {c:'Zürich',n:'Zürich (ZRH)',code:'ZRH',lat:47.458,lon:8.548,fee:2000,eu:0},
+ {c:'Londres Farnborough',n:'Londres Farnborough (FAB)',code:'FAB',lat:51.275,lon:-0.776,fee:2000,eu:0},
  {c:'Londres Luton',n:'Londres Luton (LTN)',code:'LTN',lat:51.875,lon:-0.368,fee:1800,eu:0},
  {c:'Milan',n:'Milan Linate (LIN)',code:'LIN',lat:45.445,lon:9.277,fee:1900,eu:1},
  {c:'Rome',n:'Rome Ciampino (CIA)',code:'CIA',lat:41.799,lon:12.594,fee:1700,eu:1},
  {c:'Madrid',n:'Madrid (MAD)',code:'MAD',lat:40.472,lon:-3.561,fee:1700,eu:1},
  {c:'Barcelone',n:'Barcelone (BCN)',code:'BCN',lat:41.297,lon:2.078,fee:1700,eu:1},
- {c:'Ibiza',n:'Ibiza (IBZ)',code:'IBZ',lat:38.873,lon:1.373,fee:2300,eu:1},
+ {c:'Ibiza',n:'Ibiza (IBZ)',code:'IBZ',lat:38.873,lon:1.373,fee:1900,eu:1},
  {c:'Palma',n:'Palma de Majorque (PMI)',code:'PMI',lat:39.552,lon:2.739,fee:1800,eu:1},
  {c:'Lisbonne',n:'Lisbonne (LIS)',code:'LIS',lat:38.774,lon:-9.134,fee:1600,eu:1},
  {c:'Munich',n:'Munich (MUC)',code:'MUC',lat:48.354,lon:11.786,fee:1900,eu:1},
  {c:'Berlin',n:'Berlin (BER)',code:'BER',lat:52.362,lon:13.501,fee:1700,eu:1},
  {c:'Amsterdam',n:'Amsterdam (AMS)',code:'AMS',lat:52.309,lon:4.764,fee:1800,eu:1},
  {c:'Bruxelles',n:'Bruxelles (BRU)',code:'BRU',lat:50.901,lon:4.484,fee:1600,eu:1},
- {c:'Mykonos',n:'Mykonos (JMK)',code:'JMK',lat:37.435,lon:25.348,fee:2200,eu:1},
+ {c:'Mykonos',n:'Mykonos (JMK)',code:'JMK',lat:37.435,lon:25.348,fee:1900,eu:1},
  {c:'Athènes',n:'Athènes (ATH)',code:'ATH',lat:37.936,lon:23.945,fee:1700,eu:1},
  {c:'Istanbul',n:'Istanbul (IST)',code:'IST',lat:41.262,lon:28.742,fee:2000,eu:0},
  {c:'Marrakech',n:'Marrakech (RAK)',code:'RAK',lat:31.607,lon:-8.036,fee:1700,eu:0},
@@ -315,12 +315,12 @@ const RAW=[
  ['Cessna Citation CJ1+',1,5,720,2600,2400,120,.7],
  ['Cessna Citation M2 Gen2',1,6,750,2800,2400,130,.7],
  ['Cessna Citation CJ2+',2,6,740,3000,3000,170,.8],
- ['Cessna Citation Bravo',2,7,720,3200,3100,180,.8],
- ['Cessna Citation CJ3+',2,7,770,3300,3700,250,.85],
- ['Cessna Citation CJ4',2,8,830,3800,3900,270,.9],
+ ['Cessna Citation Bravo',2,7,720,3300,3100,180,.8],
+ ['Cessna Citation CJ3+',2,7,770,3600,3700,250,.85],
+ ['Cessna Citation CJ4',2,8,830,4100,3900,270,.9],
  ['Cessna Citation Encore+',2,8,780,3600,3300,250,.9],
- ['Embraer Phenom 300E',2,8,840,3700,3650,250,.9],
- ['Pilatus PC-24',2,8,780,3600,3700,300,.85],
+ ['Embraer Phenom 300E',2,8,840,4000,3650,250,.9],
+ ['Pilatus PC-24',2,8,780,3900,3700,300,.85],
  ['Learjet 45XR',2,8,800,3500,3900,200,.9],
  ['Cessna Citation XLS+',3,8,800,4400,3900,350,1],
  ['Cessna Citation Latitude',3,8,820,4800,5000,400,1.05],
@@ -333,20 +333,20 @@ const RAW=[
  ['Bombardier Challenger 300',3,8,830,5300,5700,450,1.15],
  ['Cessna Citation Sovereign+',4,9,830,5300,5800,450,1.15],
  ['Cessna Citation X+',4,9,900,5800,6300,300,1.2],
- ['Bombardier Challenger 350',4,9,830,5800,5900,500,1.2],
- ['Bombardier Challenger 3500',4,10,850,6200,6700,500,1.2],
- ['Bombardier Challenger 605',4,10,850,6000,7400,550,1.3],
- ['Embraer Praetor 600',4,9,860,6200,7400,500,1.2],
- ['Cessna Citation Longitude',4,9,840,6000,6500,500,1.2],
- ['Gulfstream G280',4,9,850,6000,6700,450,1.2],
- ['Dassault Falcon 2000LXS',4,9,850,6200,7400,450,1.25],
- ['Embraer Legacy 600',5,13,850,7000,6300,700,1.4],
- ['Embraer Legacy 650',5,13,850,7500,7200,700,1.5],
+ ['Bombardier Challenger 350',4,9,830,6400,5900,500,1.2],
+ ['Bombardier Challenger 3500',4,10,850,6700,6700,500,1.2],
+ ['Bombardier Challenger 605',4,10,850,6800,7400,550,1.3],
+ ['Embraer Praetor 600',4,9,860,6600,7400,500,1.2],
+ ['Cessna Citation Longitude',4,9,840,6400,6500,500,1.2],
+ ['Gulfstream G280',4,9,850,6400,6700,450,1.2],
+ ['Dassault Falcon 2000LXS',4,9,850,6600,7400,450,1.25],
+ ['Embraer Legacy 600',5,13,850,5800,6300,700,1.4],
+ ['Embraer Legacy 650',5,13,850,6500,7200,700,1.5],
  ['Bombardier Challenger 650',5,12,850,6700,7400,600,1.4],
  ['Dassault Falcon 900EX',5,12,850,7500,7600,600,1.5],
- ['Dassault Falcon 900LX',5,12,850,7800,8800,600,1.5],
+ ['Dassault Falcon 900LX',5,12,850,8200,8800,600,1.5],
  ['Gulfstream G450',5,14,880,8200,8000,800,1.7],
- ['Dassault Falcon 7X',5,14,880,8800,11000,800,1.7],
+ ['Dassault Falcon 7X',5,14,880,9500,11000,800,1.7],
  ['Dassault Falcon 6X',5,16,900,9500,10200,800,1.7],
  ['Dassault Falcon 8X',5,14,900,9800,11900,800,1.8],
  ['Gulfstream G500',5,16,900,9000,9800,900,1.9],
@@ -356,17 +356,17 @@ const RAW=[
  ['Gulfstream G600',6,16,900,11500,12000,1000,2.2],
  ['Bombardier Global 6500',6,14,900,11800,12000,900,2.1],
  ['Gulfstream G650',6,16,925,12000,12900,1000,2.3],
- ['Gulfstream G650ER',6,16,925,12500,13900,1000,2.4],
- ['Bombardier Global 7500',6,17,925,13500,14200,1100,2.4],
- ['Gulfstream G700',6,19,925,14000,13900,1100,2.4],
- ['Bombardier Global 8000',6,17,925,14000,14800,1100,2.4],
- ['Gulfstream G800',6,19,925,14000,14800,1100,2.4],
+ ['Gulfstream G650ER',6,16,925,12200,13900,1000,2.4],
+ ['Bombardier Global 7500',6,17,925,12500,14200,1100,2.4],
+ ['Gulfstream G700',6,19,925,13500,13900,1100,2.4],
+ ['Bombardier Global 8000',6,17,925,13500,14800,1100,2.4],
+ ['Gulfstream G800',6,19,925,13500,14800,1100,2.4],
  ['Embraer Lineage 1000E',7,19,850,13000,8500,1500,2.2],
  ['Airbus ACJ319neo',7,19,840,17500,12500,3000,3.5],
  ['Boeing BBJ 737-700',7,25,830,15000,10900,3000,3.6],
  ['Airbus ACJ320neo',7,25,840,19000,11100,3500,4],
  ['Boeing BBJ MAX 8',7,25,840,19500,11700,3500,4],
- ['Airbus A330 ACJ (ACJ330)',7,80,870,32000,12500,6000,6],
+ ['Airbus A330 ACJ (ACJ330)',7,80,870,27000,12500,6000,6],
  ['Boeing BBJ 787-8',7,100,900,40000,17000,8000,7],
  ['Airbus ACJ350 XWB',7,100,910,48000,18000,8000,7.5]
 ];
@@ -415,34 +415,35 @@ function computeQuote(p){
   if(r.fail)warns.push({t:'bad',m:'Aucun appareil ne réalise ce vol dans ces conditions. Réduis les passagers, les bagages ou la distance.'});}
  else{ci=+p.cat;stop=route>AC[ci].range*.9;}
  const c=AC[ci];
+ const fx=c.ff>1?1+(c.ff-1)*.55:c.ff;
  if(p.pax>c.pax)warns.push({t:'bad',m:`Cet appareil n'a que ${c.pax} sièges pour ${p.pax} passagers.`});
  if(bagTotal>c.bag)warns.push({t:'bad',m:`${bagTotal} kg de bagages pour ${c.bag} kg de soute : trop lourd pour cet appareil.`});
  if(route>c.range*1.8)warns.push({t:'bad',m:'Distance trop longue pour cet appareil, même avec une escale.'});
  if(c.ff>maxFF)warns.push({t:'bad',m:'Cannes-Mandelieu n\'accepte que les jets légers ou plus petits.'});
  if(stop&&route<=c.range*1.8)warns.push({t:'info',m:'Escale technique de ravitaillement nécessaire : +0,6 h par vol et frais d\'atterrissage supplémentaires.'});
- if(emp)warns.push({t:'info',m:"Empty leg : l'itinéraire et la date dépendent de l'avion qui rentre à vide. Le modèle n'est pas toujours au choix."});
+ if(emp)warns.push({t:'info',m:"Empty leg : l'itinéraire et la date dépendent de l'avion qui rentre à vide, et le modèle n'est pas toujours au choix. En période de pointe, ces vols sont rares et moins remisés."});
  const block=route/c.speed+.3;
  const hrs=Math.max(1,block)+(stop?.6:0);
  const lines=[];
  const add=(g,label,qty,amt,note)=>{if(amt>0.5||amt<-0.5)lines.push({g,label,qty,amt,note});};
  const flight=c.rate*hrs*legs;
  add('Vol',`Heures de vol : ${c.name}`,`${(hrs*legs).toFixed(1)} h × ${fmt(c.rate)}`,flight,'Tarif horaire de l\'appareil : équipage, assurance, entretien. Minimum facturé 1 h par vol.');
-  const posit=(p.round||emp)?0:.4*c.rate*hrs;
- add('Vol','Repositionnement de l\'avion',`40 % d'un vol à vide`,posit,'En aller simple, l\'avion rentre à vide vers sa base. L\'opérateur en facture une part.');
- const discAmt=emp?flight*p.discount:0;
- add('Vol',`Remise empty leg (−${Math.round(p.discount*100)} %)`,'',-discAmt,"L'avion doit rentrer à vide de toute façon : l'opérateur vend une partie des heures de vol à prix réduit.");
- const base=flight-discAmt+posit;
+  const posit=p.round?0:c.rate*(.4*Math.min(hrs,2)+.05*Math.max(0,hrs-2));
+ add('Vol','Repositionnement de l\'avion',`${(posit/c.rate).toFixed(1)} h de vol à vide`,posit,'En aller simple, l\'avion rentre à vide vers sa base. L\'opérateur en facture une part, plus faible sur les longs vols.');
+ const base=flight+posit;
  const dem=demand(p.dep,p.today,A,B);
  const pct=emp?0:dem.pct;
  add('Vol',`Majoration période et délai (+${Math.round(pct*100)} %)`,'',base*pct,dem.reasons.join(' ; '));
  add('Vol','Surcharge carburant','8 % des heures de vol',base*.08,'Le kérosène varie vite : l\'opérateur indexe une surcharge.');
  const nights=p.round?Math.max(0,Math.round((p.ret-p.dep)/864e5)):0;
- add('Vol','Attente de l\'équipage',`${nights} nuit${nights>1?'s':''} × ${fmt(650+250*c.ff)}`,nights*(650+250*c.ff),'Hôtel et per diem de l\'équipage, parking ou hangar de l\'avion.');
- let fees=c.ff*(.5*A.fee+B.fee);if(p.round)fees+=c.ff*(.5*B.fee+A.fee);
+ add('Vol','Attente de l\'équipage',`${nights} nuit${nights>1?'s':''} × ${fmt(650+250*fx)}`,nights*(650+250*fx),'Hôtel et per diem de l\'équipage, parking ou hangar de l\'avion.');
+ let fees=fx*(.5*A.fee+B.fee);if(p.round)fees+=fx*(.5*B.fee+A.fee);
  add('Aéroports et route',`Atterrissage et assistance au sol (${A.code}, ${B.code})`,`${legs*2} mouvements`,fees,'Redevance d\'atterrissage, handling au FBO, taxe passagers. Dépend de l\'aéroport et du poids de l\'avion.');
- add('Aéroports et route','Redevances de navigation',`${Math.round(route*legs)} km`,route*.5*c.ff*legs,'Survol des pays traversés (Eurocontrol, océanique).');
+ add('Aéroports et route','Redevances de navigation',`${Math.round(route*legs)} km`,route*.5*fx*legs,'Survol des pays traversés (Eurocontrol, océanique).');
  if(!(A.eu&&B.eu))add('Aéroports et route','Formalités et permis',`${legs} vol${legs>1?'s':''}`,450*legs,'Autorisations de survol et d\'atterrissage, douane, immigration (hors UE).');
- if(stop)add('Aéroports et route','Escale technique',`${legs} escale${legs>1?'s':''}`,1200*c.ff*legs,'Atterrissage et ravitaillement.');
+ if(stop)add('Aéroports et route','Escale technique',`${legs} escale${legs>1?'s':''}`,1200*fx*legs,'Atterrissage et ravitaillement.');
+ if(emp){const sel=lines.filter(l=>l.g==='Vol'||l.g==='Aéroports et route').reduce((t,l)=>t+l.amt,0);
+  add('Vol',`Remise empty leg (−${Math.round(p.discount*100)} %)`,'sur le vol et les redevances',-sel*p.discount,"L'avion doit rentrer à vide de toute façon : l'opérateur brade son prix. Le catering et les options restent au tarif normal.");}
  const lvl=CATERING[p.catering];
  const catQ=p.pax*legs*lvl.p*(hrs>4?1.5:1);
  add('Services',`Catering : ${lvl.n}`,`${p.pax} pax × ${legs} vol${legs>1?'s':''}`,catQ,hrs>4?'Vol long : portions supplémentaires (×1,5).':'Prix par passager et par vol.');
@@ -510,12 +511,12 @@ function renderQuote(q,el){
  </div>
  <div class="bar" aria-hidden="true">${seg}</div>
  <div class="legend">${leg}</div>
- <p class="disc" style="margin-top:12px">Estimation pédagogique à ±20 %. Les vrais devis dépendent de la disponibilité de l'avion, de son emplacement, des créneaux et de la météo.</p>`;
+ <p class="disc" style="margin-top:12px">Estimation pédagogique à ±20 %, recalée sur des prix publics de courtiers européens (nov. 2026). Les vrais devis dépendent de la disponibilité de l'avion, de son emplacement, des créneaux et de la météo.</p>`;
 }
 
 /* Simulateur */
 const els={};['from','to','dep','ret','pax','bag','cater','comm'].forEach(i=>els[i]=$(i));
-let round=false,empty=false,deiceTouched=false;
+let round=false,empty=false,deiceTouched=false,discTouched=false;
 function today0(){const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate());}
 function init(){
  $('airports').innerHTML=AIRPORTS.map(a=>`<option value="${a.n}">`).join('');
@@ -537,6 +538,9 @@ function update(){
  $('bagO').textContent=els.bag.value==='0'?'cabine seule':els.bag.value+' kg';
  $('caterO').textContent=CATERING[+els.cater.value].n;
  $('commO').textContent=els.comm.value+' %';
+ if(els.dep.value){const dd=Math.round((pd(els.dep.value)-today0())/864e5),sug=dd>=10?25:dd>=7?30:dd>=4?40:dd>=2?55:60;
+  if(!discTouched)$('disc').value=sug;
+  $('discHint').textContent=`Départ dans ${Math.max(dd,0)} j : les opérateurs remisent en général ${sug} % environ (25 à 75 % selon le délai, plus fort à 24-72 h). Un aller simple, sur un itinéraire et une date imposés.`;}
  $('discO').textContent=$('disc').value+' %';
  els.ret.disabled=!round;$('retWrap').style.opacity=round?1:.5;
  if(els.dep.value){els.ret.min=els.dep.value;
@@ -549,6 +553,7 @@ function update(){
 }
 document.querySelectorAll('#form input,#form select').forEach(e=>e.addEventListener('input',update));
 $('o-deice').addEventListener('change',()=>{deiceTouched=true;});
+$('disc').addEventListener('input',()=>{discTouched=true;});
 $('swap').onclick=()=>{const a=els.from.value;els.from.value=els.to.value;els.to.value=a;update();};
 function setMode(m){round=m==='round';empty=m==='empty';
  [['b-oneway','oneway'],['b-round','round'],['b-empty','empty']].forEach(([id,k])=>$(id).setAttribute('aria-pressed',m===k));
@@ -608,10 +613,10 @@ function newScenario(){
  const isRound=Math.random()<.4&&d<5500,emp=!isRound&&Math.random()<.25,ret=new Date(dep);if(isRound)ret.setDate(ret.getDate()+Math.floor(Math.random()*5));
  const o={crew:Math.random()<.15,wifi:Math.random()<.2,pet:Math.random()<.08,limo:Math.random()<.25,deice:false};
  const m=dep.getMonth()+1;o.deice=(m>=11||m<=3)&&Math.random()<.7;
- ch={from:A,to:B,round:isRound,empty:emp,discount:emp?rnd([.3,.4,.5,.6]):.5,dep,ret,today:t,pax:rnd([1,2,2,3,4,4,5,6,6,8,10,12]),bagKg:rnd([10,15,20,25,30,40]),catering:rnd([0,0,1,2,2,3,4]),commission:8,cat:'auto',o};
+ ch={from:A,to:B,round:isRound,empty:emp,discount:emp?rnd([.25,.3,.4,.5,.6]):.3,dep,ret,today:t,pax:rnd([1,2,2,3,4,4,5,6,6,8,10,12]),bagKg:rnd([10,15,20,25,30,40]),catering:rnd([0,0,1,2,2,3,4]),commission:8,cat:'auto',o};
  hinted=false;done=false;
  const x=ch,ex=[];if(x.o.limo)ex.push('un chauffeur de chaque côté');if(x.o.wifi)ex.push('le Wi-Fi');if(x.o.pet)ex.push('un chien');if(x.o.crew)ex.push('une hôtesse');
- $('brief').innerHTML=`${rnd(BRIEFS)} je cherche un vol <b>${x.round?'aller-retour':x.empty?'empty leg':'aller simple'}</b> de <b>${x.from.c}</b> à <b>${x.to.c}</b> le <b>${dfr(x.dep)}</b>${x.round?`, retour le <b>${dfr(x.ret)}</b>`:''}. Nous serons <b>${x.pax}</b> avec environ <b>${x.bagKg} kg</b> de bagages chacun. Catering : <b>${CATERING[x.catering].n.toLowerCase()}</b>.${x.empty?` L'opérateur accorde <b>−${Math.round(x.discount*100)} %</b> sur les heures de vol.`:''}${ex.length?' Nous voulons aussi '+ex.join(', ')+'.':''} Quel est votre meilleur prix ?`;
+ $('brief').innerHTML=`${rnd(BRIEFS)} je cherche un vol <b>${x.round?'aller-retour':x.empty?'empty leg':'aller simple'}</b> de <b>${x.from.c}</b> à <b>${x.to.c}</b> le <b>${dfr(x.dep)}</b>${x.round?`, retour le <b>${dfr(x.ret)}</b>`:''}. Nous serons <b>${x.pax}</b> avec environ <b>${x.bagKg} kg</b> de bagages chacun. Catering : <b>${CATERING[x.catering].n.toLowerCase()}</b>.${x.empty?` L'opérateur accorde <b>−${Math.round(x.discount*100)} %</b> sur le vol et les redevances.`:''}${ex.length?' Nous voulons aussi '+ex.join(', ')+'.':''} Quel est votre meilleur prix ?`;
  $('guess').value='';$('guess').disabled=false;$('validate').disabled=false;$('hintBtn').disabled=false;
  $('hintBox').textContent='';$('result').hidden=true;$('chQuote').hidden=true;
 }
