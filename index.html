@@ -196,8 +196,8 @@ dl{margin:0}
       </div>
       <div class="gauge">
         <div class="top"><label class="glabel" for="pax">Passagers</label><output id="paxO">4</output></div>
-        <input type="range" id="pax" min="1" max="100" step="1" value="4">
-        <div class="sub"><span>1</span><span>100</span></div>
+        <input type="range" id="pax" min="1" max="30" step="1" value="4">
+        <div class="sub"><span>1</span><span>30</span></div>
       </div>
       <div class="gauge">
         <div class="top"><label class="glabel" for="bag">Bagages par personne</label><output id="bagO">20 kg</output></div>
@@ -257,7 +257,7 @@ dl{margin:0}
 <section class="panel" id="p-glossaire" role="tabpanel" aria-labelledby="t-glossaire" hidden>
   <dl class="gl" id="gl"></dl>
 </section>
-<p class="disc" style="text-align:center;margin-top:20px">Version 6 · estimations pédagogiques</p>
+<p class="disc" style="text-align:center;margin-top:20px">Version 7 · estimations pédagogiques</p>
 </div>
 
 <script>
@@ -366,9 +366,9 @@ const RAW=[
  ['Boeing BBJ 737-700',7,25,830,15000,10900,3000,3.6],
  ['Airbus ACJ320neo',7,25,840,19000,11100,3500,4],
  ['Boeing BBJ MAX 8',7,25,840,19500,11700,3500,4],
- ['Airbus A330 ACJ (ACJ330)',7,80,870,27000,12500,6000,6],
- ['Boeing BBJ 787-8',7,100,900,40000,17000,8000,7],
- ['Airbus ACJ350 XWB',7,100,910,48000,18000,8000,7.5]
+ ['Airbus A330 ACJ (ACJ330)',7,25,870,27000,12500,6000,6],
+ ['Boeing BBJ 787-8',7,30,900,40000,17000,8000,7],
+ ['Airbus ACJ350 XWB',7,30,910,48000,18000,8000,7.5]
 ];
 const AC=RAW.map(r=>({name:r[0],cls:r[1],cl:CLS[r[1]],pax:r[2],speed:r[3],rate:r[4],range:r[5],bag:r[6],ff:r[7]}));
 const CATERING=[
