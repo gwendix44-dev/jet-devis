@@ -149,6 +149,16 @@ td.amt{text-align:right;font-family:var(--mono);font-size:14px;white-space:nowra
 .gl dt{font-weight:600;margin:0 0 2px}
 .gl dd{margin:0;color:var(--muted);font-size:14px}
 dl{margin:0}
+
+nav button{padding:10px 4px;font-size:13px}
+.seg.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hr{display:grid;gap:8px}
+.hr .it{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.hr .nm{font-weight:600}.hr .sm{font-size:12px;color:var(--muted);margin-top:2px}
+.hr .pr{font-family:var(--display);font-weight:700;font-size:24px;color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.hr .pr small{display:block;font:12px var(--body);color:var(--muted)}
+.top3{margin:8px 0 0;padding-left:20px;font-size:14px}.top3 li{margin:3px 0}
+.wish{font-size:13px;color:var(--muted);margin:-6px 0 12px}
 @media(max-width:440px){h1{font-size:30px}.route .code{font-size:36px}.big .v{font-size:38px}}
 @media(prefers-reduced-motion:no-preference){.bar i{transition:width .25s}}
 </style>
@@ -163,6 +173,7 @@ dl{margin:0}
   <nav role="tablist" aria-label="Sections">
     <button role="tab" id="t-simulateur" aria-selected="true" data-tab="simulateur">Simulateur</button>
     <button role="tab" id="t-defi" aria-selected="false" data-tab="defi">Défi devis</button>
+    <button role="tab" id="t-tarifs" aria-selected="false" data-tab="tarifs">Tarifs/h</button>
     <button role="tab" id="t-glossaire" aria-selected="false" data-tab="glossaire">Glossaire</button>
   </nav>
 </header>
@@ -235,6 +246,11 @@ dl{margin:0}
 </section>
 
 <section class="panel" id="p-defi" role="tabpanel" aria-labelledby="t-defi" hidden>
+  <div class="seg two" role="group" aria-label="Type de défi" style="margin-bottom:12px">
+    <button type="button" id="gm-price" aria-pressed="true">Deviner le prix</button>
+    <button type="button" id="gm-model" aria-pressed="false">Choisir l'avion</button>
+  </div>
+  <div id="g-price">
   <div class="card">
     <h2>Un client t'écrit</h2>
     <p class="brief" id="brief"></p>
@@ -252,12 +268,55 @@ dl{margin:0}
     <p class="stats" id="stats"></p>
   </div>
   <div class="card quote" id="chQuote" style="margin-top:16px" hidden></div>
+  </div>
+  <div id="g-model" hidden>
+    <div class="card">
+      <h2>Quel avion proposer ?</h2>
+      <p class="brief" id="mBrief"></p>
+      <p class="wish" id="mWish"></p>
+      <div id="mHintBox" class="hint" style="margin:0 0 10px"></div>
+      <div class="field acfield" id="mField"><label for="mac">Ton avion</label>
+        <div class="acbox"><input type="text" id="mac" placeholder="Tape : citation, g650, falcon…" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="maclist"><button type="button" id="macClear" aria-label="Effacer">✕</button></div>
+        <ul id="maclist" role="listbox" hidden></ul></div>
+      <div class="actions">
+        <button class="btn" id="mValidate" type="button">Valider</button>
+        <button class="btn sec" id="mHintBtn" type="button">Indice (−15 pts)</button>
+      </div>
+      <div id="mResult" hidden>
+        <div class="score" id="mScore"></div>
+        <p class="verdict" id="mVerdict"></p>
+        <p class="stats" style="margin:0 0 4px">Les meilleures réponses dans le budget :</p>
+        <ol class="top3" id="mTop"></ol>
+        <div style="margin-top:12px"><button class="btn" id="mNext" type="button">Client suivant</button></div>
+      </div>
+      <p class="stats" id="mStats"></p>
+    </div>
+    <div class="card quote" id="mQuote" style="margin-top:16px" hidden></div>
+  </div>
+</section>
+
+<section class="panel" id="p-tarifs" role="tabpanel" aria-labelledby="t-tarifs" hidden>
+  <div class="card">
+    <h2>Coûts horaires publiés</h2>
+    <p class="hint" style="margin-top:0">Tarifs moyens à l'heure de vol, publiés par des courtiers (en dollars). Ce ne sont pas des devis : carburant, redevances, repositionnement et taxes s'ajoutent.</p>
+    <div class="row2">
+      <div class="field"><label for="hq">Chercher un modèle</label><input type="text" id="hq" placeholder="ex. falcon, g650…" autocomplete="off" autocapitalize="off"></div>
+      <div class="field"><label for="hfx">Taux €/$ (modifiable)</label><input type="number" id="hfx" inputmode="decimal" step="0.01" min="0.5" max="1.5" value="0.86"></div>
+    </div>
+    <div class="seg two" role="group" aria-label="Devise"><button type="button" id="hc-usd" aria-pressed="true">Dollars</button><button type="button" id="hc-eur" aria-pressed="false">Euros</button></div>
+  </div>
+  <div class="hr" id="hr" style="margin-top:12px"></div>
+  <div class="card" style="margin-top:12px">
+    <h2>Sources</h2>
+    <p class="hint" style="margin:0">Colonne principale : Paramount Business Jets (tarifs vérifiés en octobre 2026, pages par modèle et page « private jet rental cost »). Autres fourchettes : Air Charter Advisors (ACA), evoJets, Mercury Jets, Global Charter. Pages consultées le 29/11/2026. Les courtiers diffèrent parfois nettement d'un site à l'autre : c'est normal, retiens une fourchette, pas un chiffre.</p>
+    <p class="hint" style="margin:8px 0 0"><a href="https://paramountbusinessjets.com/private-jet-charter-pricing.html" target="_blank" rel="noopener">Paramount</a> · <a href="https://www.aircharteradvisors.com/" target="_blank" rel="noopener">Air Charter Advisors</a> · <a href="https://www.evojets.com/" target="_blank" rel="noopener">evoJets</a> · <a href="https://www.mercuryjets.com/" target="_blank" rel="noopener">Mercury Jets</a> · <a href="https://www.globalcharter.com/" target="_blank" rel="noopener">Global Charter</a></p>
+  </div>
 </section>
 
 <section class="panel" id="p-glossaire" role="tabpanel" aria-labelledby="t-glossaire" hidden>
   <dl class="gl" id="gl"></dl>
 </section>
-<p class="disc" style="text-align:center;margin-top:20px">Version 7 · estimations pédagogiques</p>
+<p class="disc" style="text-align:center;margin-top:20px">Version 8 · estimations pédagogiques</p>
 </div>
 
 <script>
@@ -639,6 +698,138 @@ $('validate').onclick=()=>{
 $('guess').addEventListener('keydown',e=>{if(e.key==='Enter')$('validate').click();});
 $('next').onclick=()=>{newScenario();showStats();$('guess').focus();};
 
+
+/* Défi : choisir l'avion */
+function makeCombo(inp,lst,clr,onPick){
+ let sel=-1,hi=-1,touch=false,tm=0;
+ const open=q=>{const it=acMatches(q||'');let h='',last=-1;
+  it.forEach(i=>{const c=AC[i];if(c.cls!==last){h+=`<li class="gh" role="presentation">${CLS[c.cls]}</li>`;last=c.cls;}h+=`<li role="option" data-i="${i}">${c.name}<small>${c.pax} pax · ${Math.round(c.range/100)*100} km</small></li>`;});
+  if(!it.length)h='<li class="none" role="presentation">Aucun modèle trouvé</li>';
+  lst.innerHTML=h;lst.hidden=false;inp.setAttribute('aria-expanded','true');hi=-1;};
+ const close=()=>{lst.hidden=true;inp.setAttribute('aria-expanded','false');};
+ const choose=i=>{sel=i;inp.value=i<0?'':AC[i].name;close();if(onPick)onPick(i);};
+ const resolve=()=>{const v=inp.value.trim();if(!v)sel=-1;else{const m=acMatches(v);if(m.length){const ex=m.find(i=>nrm(AC[i].name)===nrm(v));sel=ex!==undefined?ex:m[0];}else sel=-1;}
+  inp.value=sel<0?'':AC[sel].name;close();};
+ const move=d=>{const li=[...lst.querySelectorAll('li[data-i]')];if(!li.length)return;hi=(hi+d+li.length)%li.length;li.forEach((x,k)=>x.classList.toggle('hl',k===hi));li[hi].scrollIntoView({block:'nearest'});};
+ inp.addEventListener('focus',()=>{if(sel>=0)inp.select();open('');});
+ inp.addEventListener('input',()=>{if(!inp.value.trim())sel=-1;open(inp.value);});
+ inp.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();move(1);}else if(e.key==='ArrowUp'){e.preventDefault();move(-1);}
+  else if(e.key==='Enter'){e.preventDefault();const h=lst.querySelector('li.hl');if(h)choose(+h.dataset.i);else resolve();inp.blur();}else if(e.key==='Escape')close();});
+ inp.addEventListener('blur',()=>{setTimeout(()=>{if(touch)return;if(!lst.hidden)resolve();},150);});
+ const hold=()=>{touch=true;clearTimeout(tm);tm=setTimeout(()=>{touch=false;},400);};
+ lst.addEventListener('pointerdown',()=>{touch=true;clearTimeout(tm);});
+ ['pointerup','pointercancel'].forEach(ev=>document.addEventListener(ev,()=>{clearTimeout(tm);tm=setTimeout(()=>{touch=false;},400);}));
+ lst.addEventListener('scroll',hold,{passive:true});
+ lst.addEventListener('click',e=>{const li=e.target.closest('li[data-i]');if(!li)return;choose(+li.dataset.i);inp.blur();});
+ document.addEventListener('pointerdown',e=>{if(!lst.hidden&&!e.target.closest('#mField'))resolve();});
+ clr.addEventListener('click',()=>choose(-1));
+ return {get:()=>{if(!lst.hidden||(inp.value.trim()&&sel<0))resolve();return sel;},reset:()=>{sel=-1;inp.value='';close();}};
+}
+const WISH={eco:'Priorité : le prix le plus bas possible.',fast:'Priorité : arriver le plus vite possible.',comfort:'Priorité : la plus grande cabine possible, dans le budget.'};
+let mc=null,mHinted=false,mDone=false;
+function mRank(list,wish){const a=list.slice();
+ if(wish==='eco')a.sort((x,y)=>x.q.ttc-y.q.ttc);
+ else if(wish==='fast')a.sort((x,y)=>x.q.block-y.q.block||x.q.ttc-y.q.ttc);
+ else a.sort((x,y)=>AC[y.i].cls-AC[x.i].cls||AC[y.i].rate-AC[x.i].rate);
+ return a;}
+function mEval(base){return AC.map((c,i)=>{const q=computeQuote(Object.assign({},base,{cat:i}));return {i,q,bad:q.warns.some(w=>w.t==='bad')};});}
+function newModelScenario(){
+ for(let k=0;k<60;k++){
+  let A,B,d;do{A=rnd(AIRPORTS);B=rnd(AIRPORTS);d=A===B?0:hav(A,B);}while(!d||d<250||d>7500);
+  const t=today0(),dep=new Date(t);dep.setDate(dep.getDate()+3+Math.floor(Math.random()*40));
+  const base={from:A,to:B,round:false,empty:false,discount:.3,dep,ret:dep,today:t,pax:rnd([2,3,4,5,6,8,10,12,14,18,22]),bagKg:rnd([10,15,20,25,30]),catering:rnd([0,1,2]),commission:8,cat:'auto',o:{crew:false,wifi:false,pet:false,limo:false,deice:false}};
+  const all=mEval(base),F=all.filter(x=>!x.bad&&!x.q.stop&&!(AC[x.i].speed<450&&x.q.route>500)).sort((x,y)=>x.q.ttc-y.q.ttc);
+  if(F.length<5)continue;
+  const wish=rnd(['eco','fast','comfort']),idx=Math.min(F.length-3,Math.floor((F.length-1)*(.3+Math.random()*.35)));
+  const budget=Math.ceil(F[idx].q.ttc*1.03/500)*500,G=F.filter(x=>x.q.ttc<=budget);
+  if(G.length<3)continue;
+  mc={base,wish,budget,all,G,rank:mRank(G,wish)};break;}
+ mHinted=false;mDone=false;
+ const x=mc.base;
+ $('mBrief').innerHTML=`${rnd(BRIEFS)} nous sommes <b>${x.pax}</b> avec environ <b>${x.bagKg} kg</b> de bagages chacun, pour un vol <b>${x.from.c}</b> → <b>${x.to.c}</b> le <b>${dfr(x.dep)}</b>. Catering : <b>${CATERING[x.catering].n.toLowerCase()}</b>. Notre budget est de <b>${fmt(mc.budget)} TTC</b>. Quel avion nous proposez-vous ?`;
+ $('mWish').textContent=WISH[mc.wish];
+ $('mHintBox').textContent='';$('mResult').hidden=true;$('mQuote').hidden=true;
+ $('mac').disabled=false;$('mValidate').disabled=false;$('mHintBtn').disabled=false;
+ if(mcb)mcb.reset();
+}
+let mcb=null;
+function mStatsShow(){let s={n:0,sum:0};try{s=JSON.parse(localStorage.getItem('jet-model')||'{"n":0,"sum":0}');}catch(e){}
+ $('mStats').textContent=s.n?`Ta moyenne : ${Math.round(s.sum/s.n)} / 100 sur ${s.n} clients.`:'Un avion qui convient, dans le budget, et qui répond à la priorité du client.';}
+function mInit(){mcb=makeCombo($('mac'),$('maclist'),$('macClear'));newModelScenario();mStatsShow();
+ $('mHintBtn').onclick=()=>{if(mDone)return;mHinted=true;$('mHintBtn').disabled=true;
+  const n=mc.all.filter(x=>!x.bad&&x.q.ttc<=mc.budget).length;
+  $('mHintBox').innerHTML=`Indice : distance ${Math.round(mc.all[0].q.dist)} km, ${n} modèles conviennent dans le budget. ${mc.wish==='eco'?'Cherche le moins cher qui rentre.':mc.wish==='fast'?'Regarde la vitesse de croisière.':'Regarde la taille de cabine : monte en gamme sans dépasser le budget.'}`;};
+ $('mValidate').onclick=()=>{
+  const i=mcb.get();if(i<0){$('mac').focus();return;}
+  const e=mc.all[i],c=AC[i];let sc,v;
+  const pos=mc.rank.findIndex(x=>x.i===i);
+  if(e.bad){sc=0;v='Cet avion ne convient pas : '+e.q.warns.find(w=>w.t==='bad').m;}
+  else if(e.q.ttc>mc.budget){sc=15;v=`Il convient techniquement, mais ${fmt(e.q.ttc)} dépasse le budget de ${fmt(mc.budget)}.`;}
+  else if(pos===0){sc=100;v='Le meilleur choix pour ce client.';}
+  else if(pos>0){sc=Math.max(35,100-pos*18);v=pos<=1?'Très bon choix, mais un autre répondait mieux à sa priorité.':'Il convient et rentre dans le budget, mais il ne répond pas bien à sa priorité.';}
+  else{sc=45;v='Il convient et rentre dans le budget, mais avec escale ou plus lent qu\'il ne faudrait.';}
+  if(mHinted)sc=Math.max(0,sc-15);
+  mDone=true;$('mac').disabled=true;$('mValidate').disabled=true;$('mHintBtn').disabled=true;
+  $('mScore').innerHTML=`<div><div class="n">${c.name.length>13?c.name.slice(0,12)+'…':c.name}</div><div class="t">Ton choix</div></div><div><div class="n">${fmt(e.q.ttc)}</div><div class="t">Prix TTC (budget ${fmt(mc.budget)})</div></div><div><div class="n">${sc}</div><div class="t">Score sur 100</div></div>`;
+  $('mVerdict').textContent=v;
+  $('mTop').innerHTML=mc.rank.slice(0,3).map(x=>`<li><b>${AC[x.i].name}</b> · ${fmt(x.q.ttc)} · ${hh(x.q.block)} de vol · ${AC[x.i].pax} sièges</li>`).join('');
+  $('mResult').hidden=false;renderQuote(e.q,$('mQuote'));$('mQuote').hidden=false;
+  try{let s={n:0,sum:0};try{s=JSON.parse(localStorage.getItem('jet-model')||'{"n":0,"sum":0}');}catch(_){}s.n++;s.sum+=sc;localStorage.setItem('jet-model',JSON.stringify(s));}catch(_){}
+  mStatsShow();};
+ $('mNext').onclick=()=>{newModelScenario();mStatsShow();window.scrollTo({top:0,behavior:'smooth'});};
+}
+function setGame(m){const mod=m==='model';$('g-price').hidden=mod;$('g-model').hidden=!mod;
+ $('gm-price').setAttribute('aria-pressed',!mod);$('gm-model').setAttribute('aria-pressed',mod);}
+$('gm-price').onclick=()=>setGame('price');$('gm-model').onclick=()=>setGame('model');
+
+/* Tarifs horaires publiés (USD / h de vol) : [modèle, classe, Paramount, [autres sources]] */
+const HR=[
+ ['Pilatus PC-12','Turbopropulseur',2600,''],
+ ['King Air 350','Turbopropulseur',2600,''],
+ ['King Air 250','Turbopropulseur',2500,''],
+ ['Piaggio P180 Avanti II','Turbopropulseur',3500,''],
+ ['Eclipse 550','Très léger',2900,''],
+ ['Citation Mustang','Très léger',2900,'Paramount classe : 2 750–3 500'],
+ ['Phenom 100','Très léger',3400,''],
+ ['Citation CJ2+','Léger',3900,''],
+ ['Citation CJ3','Léger',4000,''],
+ ['Citation CJ4','Léger',4200,''],
+ ['Learjet 45','Léger',4450,''],
+ ['Phenom 300','Léger',4600,''],
+ ['Citation Excel / XLS','Moyen',4300,'Paramount : 4 300–4 750'],
+ ['Gulfstream G150','Moyen',4900,''],
+ ['Hawker 900XP','Moyen',5500,''],
+ ['Citation Latitude','Moyen',6500,''],
+ ['Falcon 2000LX','Super moyen',6500,''],
+ ['Challenger 350','Super moyen',7500,''],
+ ['Gulfstream G450','Gros porteur',8500,''],
+ ['Challenger 605','Gros porteur',9000,''],
+ ['Falcon 900LX','Gros porteur',7700,'ACA 9 000–11 500 · Global Charter 8 500–11 000'],
+ ['Falcon 8X','Très longue distance',null,'evoJets 9 500–12 500'],
+ ['Gulfstream G500','Très longue distance',10000,''],
+ ['Gulfstream G550','Très longue distance',10900,'ACA 9 000–11 500 · Mercury 8 000–11 000'],
+ ['Global 5000','Très longue distance',12000,''],
+ ['Global 6500','Très longue distance',12000,''],
+ ['Falcon 7X','Très longue distance',13000,''],
+ ['Global 7500','Très longue distance',14000,'ACA 14 000–17 500 · evoJets 10 500–13 500 · Mercury 16 000–19 000'],
+ ['Gulfstream G650','Très longue distance',15000,''],
+ ['Gulfstream G700','Très longue distance',17000,'ACA : à partir de 17 000'],
+ ['Boeing Business Jet (BBJ)','Avion de ligne VIP',19500,'ACA : à partir de 12 000 · evoJets 8 500–15 000'],
+ ['Embraer Lineage 1000','Avion de ligne VIP',18000,''],
+ ['Airbus ACJ319','Avion de ligne VIP',20000,''],
+ ['Airbus ACJ320','Avion de ligne VIP',23000,''],
+ ['Airbus ACJ330','Avion de ligne VIP',29700,''],
+ ['Airbus A330 (VIP)','Avion de ligne VIP',30950,'']
+];
+let hCur='usd';
+function renderHR(){const q=nrm($('hq').value),fx=parseFloat($('hfx').value)||.86;
+ const f=n=>hCur==='usd'?new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(n):fmt(n*fx);
+ const rows=HR.filter(r=>!q||q.split(' ').every(t=>nrm(r[0]+' '+r[1]).includes(t)));
+ $('hr').innerHTML=rows.map(r=>`<div class="it"><div><div class="nm">${r[0]}</div><div class="sm">${r[1]}${r[3]?' · '+r[3].replace(/(\d[\d ]*\d)/g,m=>m):''}</div></div><div class="pr">${r[2]?f(r[2]):'—'}<small>${r[2]?'/ h de vol':'voir sources'}</small></div></div>`).join('')||'<div class="disc">Aucun modèle trouvé.</div>';}
+$('hq').addEventListener('input',renderHR);$('hfx').addEventListener('input',renderHR);
+$('hc-usd').onclick=()=>{hCur='usd';$('hc-usd').setAttribute('aria-pressed',true);$('hc-eur').setAttribute('aria-pressed',false);renderHR();};
+$('hc-eur').onclick=()=>{hCur='eur';$('hc-eur').setAttribute('aria-pressed',true);$('hc-usd').setAttribute('aria-pressed',false);renderHR();};
+
 /* Glossaire */
 const GLOSS=[
  ['Heure de vol (block time)','Durée facturée, de la fermeture des portes à leur ouverture. Elle comprend le roulage, la montée et l\'approche.'],
@@ -658,7 +849,7 @@ const GLOSS=[
 ];
 
 /* Onglets */
-const TABS=['simulateur','defi','glossaire'];
+const TABS=['simulateur','defi','tarifs','glossaire'];
 function showTab(n){if(!TABS.includes(n))n='simulateur';
  TABS.forEach(t=>{$('p-'+t).hidden=t!==n;$('t-'+t).setAttribute('aria-selected',t===n);});
  try{history.replaceState(null,'','#'+n);}catch(e){}}
@@ -666,7 +857,7 @@ document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()
 window.addEventListener('hashchange',()=>showTab(location.hash.slice(1)));
 
 if('serviceWorker' in navigator){window.addEventListener('load',()=>{const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!window.__r){window.__r=1;location.reload();}});});}
-init();update();newScenario();showStats();
+init();update();newScenario();showStats();mInit();renderHR();
 if(location.hash)showTab(location.hash.slice(1));
 </script>
 </body>
