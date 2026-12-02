@@ -65,7 +65,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .field>label,.glabel{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 input[type=text],input[type=date],input[type=number],select{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:500 16px var(--body)}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.route-in{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);gap:6px;align-items:end;margin-bottom:12px}
+.route-in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);gap:6px;align-items:end;margin-bottom:12px}
 .route-in .field{margin:0}
 .swap{min-height:44px;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;font-size:18px;cursor:pointer}
 .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--soft);padding:4px;border-radius:10px;margin-bottom:12px}
@@ -84,13 +84,13 @@ input[type=range]{width:100%;height:32px;accent-color:var(--accent);margin:2px 0
 .acbox{position:relative}
 .acbox input{padding-right:44px}
 .acbox button{position:absolute;right:2px;top:2px;width:40px;height:40px;border:0;background:transparent;color:var(--muted);font-size:16px;cursor:pointer;border-radius:8px}
-#aclist{position:absolute;left:0;right:0;top:72px;z-index:20;max-height:min(300px,36vh);overflow-y:auto;margin:0;padding:4px;list-style:none;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.25);-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
-#aclist li{padding:10px 10px;border-radius:8px;font-size:15px;cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
-#aclist li small{color:var(--muted);font-size:12px;white-space:nowrap}
-#aclist li.gh{cursor:default;font-family:var(--display);text-transform:uppercase;letter-spacing:.06em;font-size:13px;color:var(--brass);padding:8px 10px 2px;font-weight:600}
-#aclist li.none{cursor:default;color:var(--muted)}
-#aclist li.auto{font-weight:600}
-#aclist li.hl,#aclist li[data-i]:hover{background:var(--soft)}
+#aclist,#maclist,#aplist{position:absolute;left:0;right:0;top:72px;z-index:20;max-height:min(300px,36vh);overflow-y:auto;margin:0;padding:4px;list-style:none;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.25);-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
+#aclist li,#maclist li,#aplist li{padding:10px 10px;border-radius:8px;font-size:15px;cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+#aclist li small,#maclist li small,#aplist li small{color:var(--muted);font-size:12px;white-space:nowrap}
+#aclist li.gh,#maclist li.gh,#aplist li.gh{cursor:default;font-family:var(--display);text-transform:uppercase;letter-spacing:.06em;font-size:13px;color:var(--brass);padding:8px 10px 2px;font-weight:600}
+#aclist li.none,#maclist li.none,#aplist li.none{cursor:default;color:var(--muted)}
+#aclist li.auto,#maclist li.auto,#aplist li.auto{font-weight:600}
+#aclist li.hl,#maclist li.hl,#aplist li.hl,#aclist li[data-i]:hover,#maclist li[data-i]:hover,#aplist li[data-i]:hover{background:var(--soft)}
 /* Devis */
 .quote{padding:0;overflow:hidden}
 .q-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:14px 16px;background:var(--soft);border-bottom:1px solid var(--line);flex-wrap:wrap}
@@ -151,6 +151,8 @@ td.amt{text-align:right;font-family:var(--mono);font-size:14px;white-space:nowra
 dl{margin:0}
 
 nav button{padding:10px 4px;font-size:13px}
+#aplist{top:calc(100% + 4px)}
+#mField #maclist{top:72px}
 .seg.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .hr{display:grid;gap:8px}
 .hr .it{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:flex;justify-content:space-between;gap:10px;align-items:center}
@@ -183,11 +185,12 @@ nav button{padding:10px 4px;font-size:13px}
     <div class="card" id="form">
       <h2>Le vol</h2>
       <div class="route-in">
-        <div class="field"><label for="from">Départ</label><input type="text" id="from" list="airports" value="Nantes (NTE)" autocomplete="off" autocapitalize="off"></div>
+        <div class="field"><label for="from">Départ</label><input type="text" id="from" role="combobox" aria-controls="aplist" value="Nantes (NTE)" autocomplete="off" autocapitalize="off"></div>
         <button class="swap" id="swap" type="button" aria-label="Inverser départ et arrivée">⇄</button>
-        <div class="field"><label for="to">Arrivée</label><input type="text" id="to" list="airports" value="Nice (NCE)" autocomplete="off" autocapitalize="off"></div>
+        <div class="field"><label for="to">Arrivée</label><input type="text" id="to" role="combobox" aria-controls="aplist" value="Nice (NCE)" autocomplete="off" autocapitalize="off"></div>
       </div>
-      <datalist id="airports"></datalist>
+      <ul id="aplist" role="listbox" hidden></ul>
+      <p class="hint" id="apHint" style="margin:-4px 0 12px">Tape une ville, un code (DEL, JFK) ou un pays.</p>
 
       <div class="seg" role="group" aria-label="Type de trajet">
         <button type="button" id="b-oneway" aria-pressed="true">Aller simple</button>
@@ -316,7 +319,7 @@ nav button{padding:10px 4px;font-size:13px}
 <section class="panel" id="p-glossaire" role="tabpanel" aria-labelledby="t-glossaire" hidden>
   <dl class="gl" id="gl"></dl>
 </section>
-<p class="disc" style="text-align:center;margin-top:20px">Version 8 · estimations pédagogiques</p>
+<p class="disc" style="text-align:center;margin-top:20px">Version 9 · estimations pédagogiques</p>
 </div>
 
 <script>
@@ -527,12 +530,13 @@ function computeQuote(p){
 /* ---------- Interface ---------- */
 const $=id=>document.getElementById(id);
 const GCOL={'Vol':'--c1','Aéroports et route':'--c2','Services':'--c3','Courtage':'--c4','Taxes':'--c5'};
+let ALL=AIRPORTS.slice();
 function findAirport(s){
  s=(s||'').trim().toLowerCase();if(!s)return null;
- let a=AIRPORTS.find(x=>x.n.toLowerCase()===s);if(a)return a;
- const m=s.match(/\(([a-z]{3})\)/);if(m){a=AIRPORTS.find(x=>x.code.toLowerCase()===m[1]);if(a)return a;}
- a=AIRPORTS.find(x=>x.code.toLowerCase()===s);if(a)return a;
- return AIRPORTS.find(x=>x.n.toLowerCase().startsWith(s)||x.c.toLowerCase().startsWith(s))||null;
+ let a=ALL.find(x=>x.n.toLowerCase()===s);if(a)return a;
+ const m=s.match(/\(([a-z]{3})\)/);if(m){a=ALL.find(x=>x.code.toLowerCase()===m[1]);if(a)return a;}
+ a=ALL.find(x=>x.code.toLowerCase()===s);if(a)return a;
+ return ALL.find(x=>x.n.toLowerCase().startsWith(s)||x.c.toLowerCase().startsWith(s))||null;
 }
 function hashRef(q){let h=0;const s=q.A.code+q.B.code+q.p.pax+q.p.bagKg+q.p.catering+q.ttc.toFixed(0);for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return 'JET-'+q.p.dep.getFullYear()+'-'+String(1000+h%9000);}
 function dfr(d){return d.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short',year:'numeric'});}
@@ -578,7 +582,6 @@ const els={};['from','to','dep','ret','pax','bag','cater','comm'].forEach(i=>els
 let round=false,empty=false,deiceTouched=false,discTouched=false;
 function today0(){const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate());}
 function init(){
- $('airports').innerHTML=AIRPORTS.map(a=>`<option value="${a.n}">`).join('');
  acShowInfo();
  const t=today0(),d=new Date(t);d.setDate(d.getDate()+14);
  els.dep.value=ymd(d);els.dep.min=ymd(t);
@@ -661,6 +664,42 @@ acList.addEventListener('scroll',()=>{acTouch=true;clearTimeout(acTimer);acTimer
 acList.addEventListener('click',e=>{const li=e.target.closest('li[data-i]');if(!li)return;const v=li.dataset.i;acChoose(v==='auto'?'auto':+v);acIn.blur();});
 document.addEventListener('pointerdown',e=>{if(!acList.hidden&&!e.target.closest('.acfield'))acResolve();});
 $('acClear').addEventListener('click',()=>acChoose('auto'));
+
+/* Aéroports du monde : liste déroulante */
+(function(){
+ const lst=$('aplist');let cur=null,res=[],touch=false,tm=0,hi=-1;
+ const sc=a=>(a.t||0);
+ function find(q){const t=nrm(q).split(' ').filter(Boolean);
+  if(!t.length)return AIRPORTS.slice();
+  const code=q.trim().toLowerCase();
+  const m=ALL.filter(a=>{if(!a.s)a.s=nrm(a.n+' '+a.c+' '+(a.cc||'')+' '+a.code);return t.every(x=>a.s.includes(x));});
+  m.sort((x,y)=>((y.code.toLowerCase()===code)-(x.code.toLowerCase()===code))||((x.t===undefined?-1:x.t)-(y.t===undefined?-1:y.t)));
+  return m.slice(0,60);}
+ function open(inp){cur=inp;res=find(inp.value);hi=-1;
+  lst.innerHTML=res.length?res.map((a,k)=>`<li role="option" data-k="${k}">${a.n}<small>${a.cc||''}</small></li>`).join(''):'<li class="none" role="presentation">Aucun aéroport trouvé</li>';
+  lst.hidden=false;lst.scrollTop=0;}
+ function close(){lst.hidden=true;cur=null;}
+ function pick(a){if(!cur)return;cur.value=a.n;const i=cur;close();i.blur();update();}
+ [els.from,els.to].forEach(inp=>{
+  inp.addEventListener('focus',()=>{inp.select();open(inp);});
+  inp.addEventListener('input',()=>open(inp));
+  inp.addEventListener('keydown',e=>{const li=[...lst.querySelectorAll('li[data-k]')];
+   if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!li.length)return;hi=(hi+(e.key==='ArrowDown'?1:-1)+li.length)%li.length;li.forEach((x,k)=>x.classList.toggle('hl',k===hi));li[hi].scrollIntoView({block:'nearest'});}
+   else if(e.key==='Enter'){e.preventDefault();if(hi>=0)pick(res[hi]);else if(res.length&&!findAirport(inp.value))pick(res[0]);else{close();inp.blur();}}
+   else if(e.key==='Escape')close();});
+  inp.addEventListener('blur',()=>{setTimeout(()=>{if(touch||cur!==inp)return;const a=findAirport(inp.value)||res[0];if(a)inp.value=a.n;close();update();},150);});
+ });
+ const hold=()=>{touch=true;clearTimeout(tm);tm=setTimeout(()=>{touch=false;},400);};
+ lst.addEventListener('pointerdown',()=>{touch=true;clearTimeout(tm);});
+ ['pointerup','pointercancel'].forEach(ev=>document.addEventListener(ev,()=>{clearTimeout(tm);tm=setTimeout(()=>{touch=false;},400);}));
+ lst.addEventListener('scroll',hold,{passive:true});
+ lst.addEventListener('click',e=>{const li=e.target.closest('li[data-k]');if(li)pick(res[+li.dataset.k]);});
+ document.addEventListener('pointerdown',e=>{if(!lst.hidden&&!e.target.closest('.route-in'))close();});
+ fetch('airports.json').then(r=>r.json()).then(d=>{
+  const ex=d.map(r=>({code:r[0],n:r[1],c:r[2],cc:r[3],lat:r[4],lon:r[5],t:r[6],fee:[1600,900,500][r[6]],eu:r[7]}));
+  ALL=AIRPORTS.concat(ex);$('apHint').textContent=`${ALL.length.toLocaleString('fr-FR')} aéroports dans le monde. Tape une ville, un code (DEL, JFK) ou un pays. Redevances estimées par taille hors liste principale.`;
+  update();}).catch(()=>{});
+})();
 
 /* Défi */
 const BRIEFS=['Bonjour,','Bonsoir,','Salut,'];
